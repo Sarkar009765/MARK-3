@@ -1,0 +1,81 @@
+{
+  "entities": {
+    "projects": {
+      "title": "Project",
+      "description": "A collection of notes for a specific development project",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "The name of the project" },
+        "description": { "type": "string", "description": "Short summary of project goals" },
+        "ownerId": { "type": "string", "description": "UID of the developer" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["name", "ownerId", "createdAt", "updatedAt"]
+    },
+    "notes": {
+      "title": "Note",
+      "description": "A documentation entry or code snippet",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "description": "The ID of the parent project" },
+        "title": { "type": "string" },
+        "content": { "type": "string", "description": "Markdown content of the note" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "authorId": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["projectId", "title", "content", "authorId", "createdAt", "updatedAt"]
+    },
+    "tasks": {
+      "title": "Task",
+      "description": "A task linked to a project and optionally a note",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["todo", "in_progress", "done"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "noteId": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["projectId", "title", "status", "priority", "createdBy", "createdAt", "updatedAt"]
+    },
+    "milestones": {
+      "title": "Milestone",
+      "description": "A project milestone grouping tasks",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "name": { "type": "string" },
+        "status": { "type": "string", "enum": ["planned", "in_progress", "completed"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["projectId", "name", "status", "createdBy", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": "projects",
+      "description": "Stores project metadata"
+    },
+    "/notes/{noteId}": {
+      "schema": "notes",
+      "description": "Stores individual notes"
+    },
+    "/tasks/{taskId}": {
+      "schema": "tasks",
+      "description": "Stores actionable tasks"
+    },
+    "/milestones/{milestoneId}": {
+      "schema": "milestones",
+      "description": "Stores project milestones"
+    }
+  }
+}

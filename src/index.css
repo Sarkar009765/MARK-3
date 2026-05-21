@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-bg-deep: #050b14;
+  --color-bg-sidebar: #060e1a;
+  --color-bg-surface: #0a1324;
+  --color-bg-card: #0e1b30;
+  --color-border-vibrant: rgba(56, 189, 248, 0.15);
+  --color-border-subtle: rgba(255, 255, 255, 0.06);
+  
+  --color-text-main: #f8fafc;
+  --color-text-muted: #94a3b8;
+  
+  --color-accent-blue: #38bdf8;
+  --color-accent-emerald: #10b981;
+  --color-accent-purple: #c084fc;
+  --color-accent-pink: #f472b6;
+  
+  --color-card-purple: rgba(192, 132, 252, 0.1);
+  --color-card-orange: rgba(251, 146, 60, 0.1);
+  --color-card-blue: rgba(56, 189, 248, 0.1);
+}
+
+@layer base {
+  body {
+    @apply text-text-main font-sans antialiased bg-bg-deep;
+    background-color: #050b14;
+  }
+}
+
+.cyber-grid {
+  background-image: 
+    linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.cyber-radial {
+  background: radial-gradient(circle at 60% 30%, rgba(56, 189, 248, 0.08) 0%, rgba(5, 11, 20, 0) 65%);
+}
+
+.glass-panel {
+  @apply bg-bg-surface/80 border border-border-subtle rounded-2xl shadow-xl transition-all backdrop-blur-md;
+}
+
+.glass-panel:hover {
+  @apply border-accent-blue/30 shadow-accent-blue/5 shadow-2xl;
+}
+
+.cyber-glow {
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.15);
+}
+
+.cyber-glow-purple {
+  box-shadow: 0 0 15px rgba(192, 132, 252, 0.2);
+}
+
+.mono {
+  @apply font-mono;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.markdown-body {
+  @apply prose prose-invert max-w-none prose-sm;
+}
+
+.markdown-body h1 { @apply text-2xl font-bold font-display mb-4 mt-6 tracking-tight text-white; }
+.markdown-body h2 { @apply text-xl font-semibold font-display mb-3 mt-5 tracking-tight text-slate-100; }
+.markdown-body p { @apply mb-3 leading-relaxed text-slate-300; }
+.markdown-body code { @apply bg-white/5 border border-white/10 px-1.5 py-0.5 rounded font-mono text-xs text-accent-blue; }
+.markdown-body pre { 
+  @apply bg-black/40 border border-white/5 p-4 rounded-xl my-4 overflow-x-auto shadow-inner; 
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.markdown-body pre::-webkit-scrollbar {
+  display: none;
+}
+.markdown-body pre code { @apply bg-transparent border-none p-0 text-slate-200 text-xs; }
+.markdown-body ul { @apply list-disc list-inside mb-4 text-slate-300; }
+.markdown-body ol { @apply list-decimal list-inside mb-4 text-slate-300; }
+.markdown-body blockquote { @apply border-l-2 border-accent-purple pl-4 italic text-slate-400 py-1 my-4 bg-purple-950/20 rounded-r; }
